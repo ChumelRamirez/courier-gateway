@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Courier</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="auth" class="auth">
+    <h1>Courier</h1>
+    <p class="muted">Real-time chat over Go microservices.</p>
+    <form id="auth-form">
+      <input id="login" placeholder="username or email" autocomplete="username" required>
+      <input id="email" type="email" placeholder="email (to register)" hidden>
+      <input id="password" type="password" placeholder="password" autocomplete="current-password" required>
+      <button type="submit" id="auth-submit">Log in</button>
+      <button type="button" id="auth-toggle" class="link">Need an account? Register</button>
+      <p id="auth-error" class="error"></p>
+    </form>
+  </section>
+
+  <main id="app" class="app" hidden>
+    <aside class="sidebar">
+      <header>
+        <strong id="me"></strong>
+        <button id="logout" class="link">Log out</button>
+      </header>
+      <form id="new-room">
+        <input id="room-name" placeholder="New room name" required maxlength="64">
+        <input id="room-members" placeholder="members: ana, bob (optional)">
+        <label><input type="checkbox" id="room-private"> private</label>
+        <button type="submit">Create</button>
+      </form>
+      <h3>Your rooms</h3>
+      <ul id="rooms"></ul>
+      <h3>Public rooms</h3>
+      <ul id="public-rooms"></ul>
+    </aside>
+
+    <section class="chat">
+      <header>
+        <h2 id="room-title">Pick a room</h2>
+        <span id="status" class="pill">offline</span>
+        <button id="bell" class="bell" title="Notifications">🔔 <span id="unread">0</span></button>
+      </header>
+      <div id="notifications" class="notifications" hidden></div>
+      <button id="older" class="link" hidden>Load older messages</button>
+      <ol id="messages"></ol>
+      <form id="composer">
+        <input id="body" placeholder="Message… use @username to mention" autocomplete="off" maxlength="4000" disabled>
+        <button type="submit" disabled id="send">Send</button>
+      </form>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
